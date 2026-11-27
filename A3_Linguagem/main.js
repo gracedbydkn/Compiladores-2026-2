@@ -99,7 +99,11 @@ function analisar() {
         }
         mostrar(area, mensagens);
         return;
+    } else {
+        mensagens.push({ nivel: "ok", etapa: "Semântico", texto: "programa válido." });
     }
+
+    mostrar(area, mensagens);
 
 
     //document.getElementById("saida").textContent = linhas.join("\n");

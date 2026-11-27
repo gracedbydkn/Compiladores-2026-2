@@ -33,7 +33,7 @@ export function analisarSintatico(tokens) {
         while (tokens[i] && tokens[i].tipo !== "FECHA") {
             const tokenChave = tokens[i];
 
-            if (["LARGURA", "ALTURA", "POSICAOX", "POSICAOY", "COR", "ESPESSURA", "BORDA", "PREENCHIMENTO", "FORMATO"].includes(tokenChave.tipo)) {
+            if (["LARGURA", "ALTURA", "POSICAOX", "POSICAOY", "RAIO", "COR", "ESPESSURA", "BORDA", "PREENCHIMENTO", "FORMATO"].includes(tokenChave.tipo)) {
                 i++;
                 const tokenValor = tokens[i];
                 if (!tokenValor || (tokenValor.tipo !== "NUM" && tokenValor.tipo !== "COR")) {
