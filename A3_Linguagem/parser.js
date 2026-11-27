@@ -28,6 +28,7 @@ export function analisarSintatico(tokens) {
     function analisarParametro() {
         esperar("ABRE");
         const parametros = {};
+        const linhasParametros = {};
 
         while (tokens[i] && tokens[i].tipo !== "FECHA") {
             const tokenChave = tokens[i];
@@ -40,14 +41,16 @@ export function analisarSintatico(tokens) {
                 }
                 i++;
 
-                parametros[tokenChave.tipo.toLowerCase()] = tokenValor.lexema;
+            const chave = tokenChave.tipo.toLowerCase();
+            parametros[chave] = tokenValor.lexema;
+            linhasParametros[chave] = tokenChave.linha;
             } else {
                 throw new Error(`Erro sintático na linha ${tokenChave.linha}: propriedade inesperada '${tokenChave.lexema}'`);
             }
         }
 
         esperar("FECHA");
-        return parametros;
+        return { parametros, linhasParametros };
     }
 
     function comando() {
@@ -66,19 +69,23 @@ export function analisarSintatico(tokens) {
             }
 
             let parametros = {};
+            let linhasParametros = {};
             if (tokens[i] && tokens[i].tipo === "ABRE") {
-                parametros = analisarParametro();
+                ({ parametros, linhasParametros } = analisarParametro())
+                console.log(linhasParametros)
             }
 
-            return { tipo: "tela", ...parametros }
+            return { tipo: "tela", cor, ...parametros, linhasParametros, linha: token.linha };
         } else if (token.tipo === "FORMA") {
             const formaToken = esperar("FORMA");
 
             let parametros = {};
+            let linhasParametros = {};
             if (tokens[i] && tokens[i].tipo === "ABRE") {
-                parametros = analisarParametro();
+                ({ parametros, linhasParametros } = analisarParametro())
+                console.log(linhasParametros)
             }
-            return { tipo: "forma", forma: formaToken.lexema, ...parametros }
+            return { tipo: "forma", forma: formaToken.lexema, ...parametros, linhasParametros, linha: token.linha }
         } else {
             throw new Error("Erro sintático na linha " + token.linha +
                 ": esperado um comando, encontrado " + token.tipo);
@@ -93,5 +100,5 @@ export function analisarSintatico(tokens) {
             ": esperado o fim do programa, encontrado " + token.tipo);
     }
 
-    return { tipo: "programa", comandos: comandos }
+    return comandos
 }

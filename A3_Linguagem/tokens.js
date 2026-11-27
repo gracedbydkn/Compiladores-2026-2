@@ -12,7 +12,7 @@ export const regras = [
     { tipo: "ESPESSURA", padrao: /espessura/y },
     { tipo: "BORDA", padrao: /borda/y },
     { tipo: "PREENCHIMENTO", padrao: /preenchimento/y },
-    { tipo: "NUM", padrao: /[1-9][0-9]*/y },
+    { tipo: "NUM", padrao: /[0-9][0-9]*/y },
     { tipo: "ABRE", padrao: /\[/y },
     { tipo: "FECHA", padrao: /\]/y }
 ]
