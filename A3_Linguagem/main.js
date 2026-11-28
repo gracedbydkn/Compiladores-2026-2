@@ -1,6 +1,8 @@
 import { analisarLexico } from "./lexer.js";
 import { analisarSintatico } from "./parser.js";
 import { verificar } from "./semantica.js";
+import { gerarSVG } from "./gerador.js";
+import { desenharSvg,baixarSvg } from "./svg.js";
 
 const ESTILO = {
     erro: "rounded-md border-l-4 border-red-500 bg-red-50 px-3 py-2 text-sm text-red-800",
@@ -104,10 +106,46 @@ function analisar() {
     }
 
     mostrar(area, mensagens);
+    const svg = gerarSVG(ast);
+
+    document.getElementById("saida").value = svg;
+
+    const figura = document.getElementById("figura");
+
+    const validacao = desenharSvg(svg, figura);
+    
+    if (!validacao.ok){
+        mensagem.push({
+            nivel: "erro",
+            etapa: "SVG",
+            texto: validacao.mensagem
+        });
+        mostrar(area,mensagem);
+    }
+
 
 
     //document.getElementById("saida").textContent = linhas.join("\n");
 }
 
 document.getElementById("btn-analisar").addEventListener("click", analisar);
-// document.getElementById("btn-desenhar").addEventListener("click", desenhar);
+document.getElementById("btn-desenhar").addEventListener("click", () => {
+    const texto = document.getElementById("saida").value;
+    const figura = document.getElementById("figura");
+
+    const validacao = desenharSvg(texto, figura);
+
+    if (!validacao.ok) {
+        mostrar(document.getElementById("mensagens"), [
+            {
+                nivel: "erro",
+                etapa: "SVG",
+                texto: validacao.mensagem
+            }
+        ]);
+    }
+});
+document.getElementById("btn-baixar").addEventListener("click", () => {
+    const texto = document.getElementById("saida").value;
+    baixarSvg(texto);
+});
